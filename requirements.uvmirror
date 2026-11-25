@@ -254,7 +254,7 @@ requests==2.34.2
     #   pytest-base-url
     #   responses
 responses==0.26.3
-ruff==0.17.4
+ruff==0.17.5
 ruyaml==0.91.0
     # via opensafely-pipeline
 setuptools==84.2.1
