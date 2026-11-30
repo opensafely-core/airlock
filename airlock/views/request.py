@@ -201,8 +201,22 @@ def _get_dir_button_context(user, release_request):
     return {"multiselect_withdraw": multiselect_withdraw_btn}
 
 
+def _get_filegroup_button_context(user, release_request, path_item):
+    group_relpath = path_item.relpath
+    group = group_relpath.parts[0]
+
+    delete_filegroup_button = ButtonContext.with_request_defaults(
+        release_request.id, "group_delete", group=group
+    )
+    if permissions.check_user_can_delete_group(user, release_request, groupname=group):
+        delete_filegroup_button.show = True
+        delete_filegroup_button.disabled = False
+    return {"delete_filegroup": delete_filegroup_button}
+
+
 def _get_file_button_context(user, release_request, workspace, path_item):
     group_relpath = path_item.relpath
+
     relpath = UrlPath(*group_relpath.parts[1:])
 
     # author buttons
@@ -315,6 +329,8 @@ def get_button_context(path_item, user, release_request, workspace):
             return _get_file_button_context(user, release_request, workspace, path_item)
         case PathType.DIR:
             return _get_dir_button_context(user, release_request)
+        case PathType.FILEGROUP:
+            return _get_filegroup_button_context(user, release_request, path_item)
         case _:
             return {}
 
@@ -583,6 +599,7 @@ def group_presenter(release_request, relpath, request):
         # group voting buttons
         "request_changes_button": request_changes_button,
         "reset_votes_button": reset_votes_button,
+        "file_count": len(filegroup.output_files),
     }
 
 
@@ -1161,6 +1178,27 @@ def group_comment_delete(request, request_id, group):
                 messages.error(request, f"{field}: {error}")
 
     return redirect(release_request.get_url(group))
+
+
+@instrument(func_attributes={"release_request": "request_id", "group": "group"})
+@require_http_methods(["POST"])
+def group_delete(request, request_id, group):
+    release_request = get_release_request_or_raise(request.user, request_id)
+
+    try:
+        bll.group_delete(
+            release_request,
+            group=group,
+            user=request.user,
+        )
+    except exceptions.RequestPermissionDenied as exc:  # pragma: nocover
+        # currently, we can't hit this because of get_release_request_or_raise above.
+        # However, that may change, so handle it anyway.
+        raise PermissionDenied(str(exc))
+    else:
+        messages.success(request, "Comment deleted")
+
+    return redirect(release_request.get_url())
 
 
 @instrument(func_attributes={"release_request": "request_id", "group": "group"})

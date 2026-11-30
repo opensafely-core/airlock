@@ -561,6 +561,21 @@ class LocalDBDataAccessLayer(DataAccessLayerProtocol):
 
             self._create_audit_log(audit)
 
+    def group_delete(
+        self,
+        request_id: str,
+        group: str,
+        audit: AuditEvent,
+    ):
+        with transaction.atomic():
+            filegroup = self._get_filegroup(request_id, group)
+
+            # Can only delete empty groups
+            assert not filegroup.request_files.exists()
+            filegroup.delete()
+
+            self._create_audit_log(audit)
+
     def group_comment_visibility_public(
         self,
         request_id: str,

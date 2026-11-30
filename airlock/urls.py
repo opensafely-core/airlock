@@ -134,6 +134,11 @@ urlpatterns = [
         name="file_withdraw",
     ),
     path(
+        "requests/group_delete/<str:request_id>/<str:group>",
+        airlock.views.group_delete,
+        name="group_delete",
+    ),
+    path(
         "requests/change-properties/<str:request_id>",
         airlock.views.file_change_properties,
         name="file_change_properties",

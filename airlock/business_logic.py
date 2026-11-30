@@ -247,6 +247,15 @@ class DataAccessLayerProtocol(Protocol):
     ):
         raise NotImplementedError()
 
+    def group_delete(
+        self,
+        request_id: str,
+        group: str,
+        user: User,
+        audit: AuditEvent,
+    ):
+        raise NotImplementedError()
+
     def group_comment_visibility_public(
         self,
         request_id: str,
@@ -1315,6 +1324,22 @@ class BusinessLogicLayer:
         self._dal.group_comment_delete(
             release_request.id, group, comment_id, user, audit
         )
+
+    def group_delete(self, release_request: ReleaseRequest, group: str, user: User):
+        filegroup = release_request.filegroups.get(group)
+        if not filegroup:
+            raise exceptions.FileNotFound(f"Filegroup {group} not found")
+
+        permissions.check_user_can_delete_group(user, release_request, groupname=group)
+
+        audit = AuditEvent.from_request(
+            request=release_request,
+            type=AuditEventType.REQUEST_GROUP_DELETE,
+            user=user,
+            group=group,
+        )
+
+        self._dal.group_delete(release_request.id, group, user, audit)
 
     def group_comment_visibility_public(
         self, release_request: ReleaseRequest, group: str, comment_id: str, user: User

@@ -53,16 +53,23 @@
   {% endif %}
 {% endfragment %}
 
-{% fragment as closebutton %}
+{% fragment as top_right_button %}
   {% if path_item.type.name.lower == "file" %}
     <button type="cancel">
       {% icon_x_outline class="h-4 w-4" %}
       <span class="sr-only">Close</span>
     </button>
   {% endif %}
+  {% if path_item.type.name.lower == "filegroup" %}
+    <form action="{{ content_buttons.delete_filegroup.url }}" method="POST">
+      {% csrf_token %}
+      <input type=hidden name="path" value="{{ path_item.relpath }}"/>
+      {% #button type="submit" id="delete-group-button" tooltip=content_buttons.withdraw_file.tooltip variant="danger" %}Delete group{% /button %}
+    </form>
+  {% endif %}
 {% endfragment %}
 
-{% #card title=group.title container=True id="group_card" custom_button=buttons top_right_button=closebutton %}
+{% #card title=group.title container=True id="group_card" custom_button=buttons top_right_button=top_right_button %}
   <div data-testid="c3">
     <form
       action="{{ group.c2_edit_url }}"
