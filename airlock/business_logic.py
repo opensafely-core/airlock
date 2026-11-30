@@ -1339,7 +1339,7 @@ class BusinessLogicLayer:
             group=group,
         )
 
-        self._dal.group_delete(release_request.id, group, user, audit)
+        self._dal.group_delete(release_request.id, group, audit)
 
     def group_comment_visibility_public(
         self, release_request: ReleaseRequest, group: str, comment_id: str, user: User

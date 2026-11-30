@@ -1196,7 +1196,7 @@ def group_delete(request, request_id, group):
         # However, that may change, so handle it anyway.
         raise PermissionDenied(str(exc))
     else:
-        messages.success(request, "Comment deleted")
+        messages.success(request, "File group deleted")
 
     return redirect(release_request.get_url())
 
