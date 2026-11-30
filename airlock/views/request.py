@@ -208,7 +208,7 @@ def _get_filegroup_button_context(user, release_request, path_item):
     delete_filegroup_button = ButtonContext.with_request_defaults(
         release_request.id, "group_delete", group=group
     )
-    if permissions.check_user_can_delete_group(user, release_request, groupname=group):
+    if permissions.user_can_delete_group(user, release_request, groupname=group):
         delete_filegroup_button.show = True
         delete_filegroup_button.disabled = False
     return {"delete_filegroup": delete_filegroup_button}
