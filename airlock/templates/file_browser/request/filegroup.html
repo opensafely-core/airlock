@@ -61,11 +61,11 @@
     </button>
   {% endif %}
   {% if path_item.type.name.lower == "filegroup" %}
-    <form action="{{ content_buttons.delete_filegroup.url }}" method="POST">
-      {% csrf_token %}
-      <input type=hidden name="path" value="{{ path_item.relpath }}"/>
-      {% #button type="submit" id="delete-group-button" tooltip=content_buttons.withdraw_file.tooltip variant="danger" %}Delete group{% /button %}
-    </form>
+    {% if content_buttons.withdraw_group_files.show and group.file_count > 0 %}
+      {% #modal id="group-withdraw-files" button_text="Withdraw all files" %}
+        {% include "file_browser/request/withdraw_group_files.html" %}
+      {% /modal %}
+    {% endif %}
   {% endif %}
 {% endfragment %}
 
@@ -84,7 +84,6 @@
         {% #button type="submit" variant="success" id="edit-group-button" class="w-min" disabled=group.c2_readonly %}Save{% /button %}
       {% endif %}
     </form>
-
     <div class="comments mt-4">
       {% #list_group id="comments" %}
         {% for comment, comment_class in group.comments %}

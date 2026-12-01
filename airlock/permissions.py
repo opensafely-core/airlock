@@ -250,25 +250,6 @@ def user_can_update_file_on_request(
     return True
 
 
-def check_user_can_delete_group(
-    user: User,
-    request: "ReleaseRequest",
-    groupname: str,
-):
-    if not user_can_edit_request(user, request):
-        raise exceptions.RequestPermissionDenied(f"Cannot delete group {groupname}")
-
-
-def user_can_delete_group(
-    user: User, request: "ReleaseRequest", groupname: str
-):  # pragma: no cover; not currently used
-    try:
-        check_user_can_delete_group(user, request, groupname)
-    except exceptions.RequestPermissionDenied:
-        return False
-    return True
-
-
 def check_user_can_withdraw_file_from_request(
     user: User,
     request: "ReleaseRequest",

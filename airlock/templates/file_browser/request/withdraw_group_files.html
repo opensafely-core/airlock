@@ -1,0 +1,11 @@
+<div class="p-4">
+  <h2 class="text-2xl">Withdraw all files</h2>
+  <p class="pb-4">
+    Are you sure you want to withdraw all files in group <strong>{{ group.name }}</strong> from this request?
+  </p>
+  <form action="{{ content_buttons.withdraw_group_files.url }}" method="POST" class="flex justify-end gap-x-4">
+    {% csrf_token %}
+    {% #button type="cancel" id="cancel-button" variant="secondary" %}Cancel{% /button %}
+    {% #button type="submit" id="withdraw-group-files-button" variant="danger" %}Withdraw all files{% /button %}
+  </form>
+</div>

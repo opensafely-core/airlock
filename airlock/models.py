@@ -53,7 +53,6 @@ AUDIT_MSG_FORMATS = {
     AuditEventType.REQUEST_EDIT: "Edited the Context/Controls",
     AuditEventType.REQUEST_COMMENT: "Commented",
     AuditEventType.REQUEST_COMMENT_DELETE: "Comment deleted",
-    AuditEventType.REQUEST_GROUP_DELETE: "File group deleted",
     AuditEventType.REQUEST_COMMENT_VISIBILITY_PUBLIC: "Private comment made public",
     AuditEventType.REQUEST_FILE_ADD: "Added file",
     AuditEventType.REQUEST_FILE_UPDATE: "Updated file",

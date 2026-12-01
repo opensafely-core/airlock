@@ -2293,6 +2293,65 @@ def test_request_multiselect_withdraw_files_not_permitted(airlock_client):
         assert request_file.filetype != RequestFileType.WITHDRAWN
 
 
+@pytest.mark.parametrize(
+    ("status", "filetype_after_withdrawal"),
+    [
+        (RequestStatus.PENDING, None),
+        (RequestStatus.RETURNED, RequestFileType.WITHDRAWN),
+    ],
+)
+def test_group_withdraw_all_files(airlock_client, status, filetype_after_withdrawal):
+    user = factories.create_airlock_user(workspaces=["workspace"])
+    (workspace,) = user.workspaces
+    release_request = factories.create_request_at_status(
+        workspace,
+        author=user,
+        status=status,
+        files=[
+            factories.request_file(
+                group="group", path="file1.txt", changes_requested=True
+            ),
+            factories.request_file(
+                group="group", path="file2.txt", changes_requested=True
+            ),
+        ],
+    )
+    if status == RequestStatus.RETURNED:
+        bll.withdraw_file_from_request(
+            release_request, UrlPath("group/file1.txt"), user
+        )
+        release_request = factories.refresh_release_request(release_request)
+
+    airlock_client.login_with_user(user)
+
+    group_page = airlock_client.get(release_request.get_url("group"), follow=True)
+    assert group_page.status_code == 200
+    assert 'id="group-withdraw-files"' in group_page.rendered_content
+    withdraw_action = (
+        f'action="/requests/group_withdraw_files/{release_request.id}/group"'
+    )
+    assert withdraw_action in group_page.rendered_content
+
+    response = airlock_client.post(
+        f"/requests/group_withdraw_files/{release_request.id}/group"
+    )
+
+    assert response.status_code == 302
+    assert (
+        "All files in group group have been withdrawn from the request"
+        in get_messages_text(response)
+    )
+    persisted_request = factories.refresh_release_request(release_request)
+    assert "group" in persisted_request.filegroups
+
+    files = persisted_request.filegroups["group"].files
+    if filetype_after_withdrawal is None:
+        assert not files
+    else:
+        assert len(files) == 2
+        assert {file.filetype for file in files.values()} == {filetype_after_withdrawal}
+
+
 def test_request_multiselect_change_file_properties_not_permitted(airlock_client):
     user = factories.create_airlock_user(workspaces=["workspace"])
     (workspace,) = user.workspaces
