@@ -258,9 +258,12 @@ RUN --mount=type=cache,target=/root/.cache \
     --mount=type=bind,source=pyproject.toml,target=/root/pyproject.toml \
     --mount=type=bind,source=uv.lock,target=/root/uv.lock \
     uv sync --frozen --no-install-project --directory /root
+# playwright requires libatomic1
+RUN --mount=type=cache,target=/var/cache/apt \
+    /root/docker-apt-install.sh libatomic1
 
 # Install playwright chromium dependencies. This needs to be done AFTER 
-# the python playwright package is installed. Although we don't use the default playwright
+# the python playwright package and libatomic1 are installed. Although we don't use the default playwright
 # chromium browser, this gets us the system dependencies
 RUN playwright install-deps chromium
 
