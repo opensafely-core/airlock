@@ -26,10 +26,6 @@
 # Create base image with python installed.
 # All Dockerfiles should start from the base-docker image
 #
-# DL3007 ignored because base-docker we specifically always want to build on
-# the latest base image, by design.
-#
-# hadolint ignore=DL3007
 FROM ghcr.io/opensafely-core/base-docker:24.04 AS base-python
 
 # we are going to use an apt cache on the host, so disable the default debian
