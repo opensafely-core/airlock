@@ -262,9 +262,10 @@ RUN --mount=type=cache,target=/root/.cache \
 RUN --mount=type=cache,target=/var/cache/apt \
     /root/docker-apt-install.sh libatomic1
 
-# Install playwright chromium dependencies. This needs to be done AFTER 
-# the python playwright package and libatomic1 are installed. Although we don't use the default playwright
-# chromium browser, this gets us the system dependencies
+# Install playwright chromium dependencies.This needs to be done AFTER 
+# the python playwright package and libatomic1 are installed.
+# Although we don't use the default playwright chromium browser,
+# this gets us the system dependencies
 RUN playwright install-deps chromium
 
 # Override ENTRYPOINT rather than CMD so we can pass arbitrary commands to the entrypoint script
