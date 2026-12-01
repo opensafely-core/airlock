@@ -29,6 +29,14 @@
       ],
       "ignoreUnstable": false,
       "rangeStrategy": "widen"
+    },
+    // Temporarily pin Playwright pending https://github.com/opensafely-core/airlock/issues/1376
+    {
+      "matchManagers": ["pep621"],
+      "matchPackageNames": [
+        "playwright",
+      ],
+      "allowedVersions": "<1.65.1"
     }
   ]
 }
