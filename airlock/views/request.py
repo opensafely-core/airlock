@@ -324,7 +324,6 @@ def get_button_context(path_item, user, release_request, workspace):
     match path_item.type:
         case PathType.REQUEST:
             return _get_request_button_context(user, release_request)
-
         case PathType.FILE:
             return _get_file_button_context(user, release_request, workspace, path_item)
         case PathType.DIR:

@@ -2259,6 +2259,19 @@ def test_withdraw_file_from_request_returned(bll):
     assert workspace.get_workspace_file_status(path1) == WorkspaceFileStatus.WITHDRAWN
 
 
+def test_group_withdraw_files_missing_group(bll):
+    author = factories.create_airlock_user(username="author", workspaces=["workspace"])
+    release_request = factories.create_request_at_status(
+        "workspace",
+        author=author,
+        status=RequestStatus.PENDING,
+        files=[factories.request_file(group="group", path="file.txt")],
+    )
+
+    with pytest.raises(exceptions.FileNotFound, match="Filegroup missing not found"):
+        bll.group_withdraw_files(release_request, "missing", author)
+
+
 def test_readd_withdrawn_file_to_request_returned(bll):
     author = factories.create_airlock_user(username="author", workspaces=["workspace"])
     path = UrlPath("path/file1.txt")

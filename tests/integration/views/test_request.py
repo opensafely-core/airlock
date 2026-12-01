@@ -1,4 +1,5 @@
 from io import BytesIO
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import pytest
@@ -9,6 +10,7 @@ from airlock import exceptions, permissions
 from airlock.business_logic import bll
 from airlock.enums import (
     AuditEventType,
+    PathType,
     RequestFileType,
     RequestFileVote,
     RequestStatus,
@@ -16,6 +18,7 @@ from airlock.enums import (
     Visibility,
 )
 from airlock.types import UrlPath
+from airlock.views.request import get_button_context
 from tests import factories
 from tests.conftest import get_trace
 
@@ -39,6 +42,16 @@ def test_request_view_index(airlock_client):
     factories.add_request_file(release_request, "group", "file.txt")
     response = airlock_client.get(f"/requests/view/{release_request.id}/")
     assert "group" in response.rendered_content
+
+
+def test_get_button_context_for_unhandled_path_type():
+    """
+    All shown path types are covered by the button context switch, but this handles the fallback should that change
+    """
+    assert (
+        get_button_context(SimpleNamespace(type=PathType.WORKSPACE), None, None, None)
+        == {}
+    )
 
 
 def test_request_workspace_does_not_exist(airlock_client):
@@ -2350,6 +2363,20 @@ def test_group_withdraw_all_files(airlock_client, status, filetype_after_withdra
     else:
         assert len(files) == 2
         assert {file.filetype for file in files.values()} == {filetype_after_withdrawal}
+
+
+def test_group_withdraw_files_not_author(airlock_client):
+    release_request = factories.create_release_request("test1")
+    factories.add_request_file(release_request, "group", "file.txt")
+    airlock_client.login(workspaces=["test1"])
+
+    response = airlock_client.post(
+        f"/requests/group_withdraw_files/{release_request.id}/group"
+    )
+
+    assert response.status_code == 403
+    persisted_request = factories.refresh_release_request(release_request)
+    assert len(persisted_request.filegroups["group"].files) == 1
 
 
 def test_request_multiselect_change_file_properties_not_permitted(airlock_client):
