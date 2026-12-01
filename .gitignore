@@ -26,3 +26,5 @@ assets/out
 # Hypothesis outputs
 .hypothesis
 
+# imported renovate just recipes (fetched from https://github.com/bennettoxford/renovate-config)
+justfile.renovate
