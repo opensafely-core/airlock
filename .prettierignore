@@ -1,8 +1,11 @@
+*.md
+*.toml
+renovate.json5
+
 **/*.html
-**/*.yml
 **/*.json
+**/*.yml
+
 assets/dist
 assets/out
 docs
-./*.md
-./*.toml
