@@ -195,7 +195,7 @@ pathspec==1.1.1
     #   mypy
 platformdirs==4.14.8
     # via mkdocs-get-deps
-playwright==1.64.1
+playwright==1.65.2
     # via pytest-playwright
 pluggy==1.7.0
     # via
@@ -211,8 +211,6 @@ pydantic==2.14.3
     # via airlock
 pydantic-core==2.50.4
     # via pydantic
-pyee==14.0.0
-    # via playwright
 pygments==2.21.0
     # via
     #   mkdocs-material
@@ -292,7 +290,6 @@ typing-extensions==4.16.0
     #   opentelemetry-semantic-conventions
     #   pydantic
     #   pydantic-core
-    #   pyee
     #   slippers
     #   typing-inspection
 typing-inspection==0.4.5
