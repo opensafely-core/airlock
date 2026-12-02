@@ -1,25 +1,17 @@
 {
   "name": "airlock",
   "version": "1.0.0",
-  "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
-    "typecheck": "tsc --noEmit",
-    "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
-  },
   "type": "module",
-  "devDependencies": {
-    "@tailwindcss/forms": "<=0.5.11",
-    "@tailwindcss/typography": "<=0.5.20",
-    "autoprefixer": "<=10.6.1",
-    "postcss": "<=8.5.31",
-    "tailwindcss": "<=3.4.19",
-    "typescript": "^7.0.2",
-    "vite": "<=8.3.5",
-    "storybook": "^10.6.7",
-    "@storybook/web-components-vite": "^10.6.7"
+  "scripts": {
+    "build-storybook": "storybook build",
+    "build": "vite build",
+    "dev": "vite",
+    "fmt:check": "oxfmt --check",
+    "fmt": "oxfmt",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "storybook": "storybook dev -p 6006",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@fontsource-variable/public-sans": "<=5.3.0",
@@ -27,5 +19,19 @@
     "htmx.org": "<=2.0.11",
     "lit": "^3.3.3",
     "simple-datatables": "<=10.3.0"
+  },
+  "devDependencies": {
+    "@storybook/web-components-vite": "^10.6.7",
+    "@tailwindcss/forms": "<=0.5.11",
+    "@tailwindcss/typography": "<=0.5.20",
+    "autoprefixer": "<=10.6.1",
+    "eslint-plugin-lit": "^2.3.1",
+    "oxfmt": "^0.80.0",
+    "oxlint": "^1.95.0",
+    "postcss": "<=8.5.31",
+    "storybook": "^10.6.7",
+    "tailwindcss": "<=3.4.19",
+    "typescript": "^7.0.2",
+    "vite": "<=8.3.5"
   }
 }
