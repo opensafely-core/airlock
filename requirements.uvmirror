@@ -12,18 +12,18 @@ asgiref==3.13.0
     #   django-htmx
 ast-serialize==0.13.1
     # via mypy
-babel==2.18.0
+babel==2.19.0
     # via mkdocs-material
-backrefs==8.2.1
+backrefs==8.3.1
     # via mkdocs-material
 bleach==6.4.0
     # via django-markdownify
-certifi==2026.10.23
+certifi==2026.11.20
     # via
     #   httpcore
     #   httpx
     #   requests
-charset-normalizer==3.5.2
+charset-normalizer==3.5.3
     # via requests
 click==8.5.1
     # via mkdocs
@@ -32,7 +32,7 @@ colorama==0.4.6
     #   mkdocs
     #   mkdocs-material
     #   pytest
-coverage==7.17.3
+coverage==7.17.5
     # via
     #   django-coverage-plugin
     #   pytest-cov
@@ -98,7 +98,7 @@ jinja2==3.1.6
     # via
     #   mkdocs
     #   mkdocs-material
-librt==0.16.0 ; platform_python_implementation != 'PyPy'
+librt==0.17.0 ; platform_python_implementation != 'PyPy'
     # via mypy
 markdown==3.11.3
     # via
@@ -127,7 +127,9 @@ mkdocs-material-extensions==1.3.1
 mypy==2.4.1
     # via django-stubs
 mypy-extensions==1.2.0
-    # via mypy
+    # via
+    #   librt
+    #   mypy
 opensafely-pipeline @ https://github.com/opensafely-core/pipeline/archive/refs/tags/v2026.10.12.113621.zip
     # via airlock
 opentelemetry-api==1.45.2
@@ -180,7 +182,7 @@ opentelemetry-util-http==0.66b2
     #   opentelemetry-instrumentation-django
     #   opentelemetry-instrumentation-requests
     #   opentelemetry-instrumentation-wsgi
-packaging==26.3
+packaging==26.4
     # via
     #   mkdocs
     #   opentelemetry-instrumentation
@@ -191,7 +193,7 @@ pathspec==1.1.1
     # via
     #   mkdocs
     #   mypy
-platformdirs==4.14.5
+platformdirs==4.14.8
     # via mkdocs-get-deps
 playwright==1.64.1
     # via pytest-playwright
@@ -199,7 +201,7 @@ pluggy==1.7.0
     # via
     #   pytest
     #   pytest-cov
-protobuf==6.33.6
+protobuf==7.36.2
     # via
     #   googleapis-common-protos
     #   opentelemetry-proto
@@ -215,7 +217,7 @@ pygments==2.21.0
     # via
     #   mkdocs-material
     #   pytest
-pymdown-extensions==13.1
+pymdown-extensions==13.1.2
     # via mkdocs-material
 pytest==9.2.0
     # via
@@ -235,9 +237,9 @@ python-dateutil==4.0.0
     # via
     #   freezegun
     #   ghp-import
-python-slugify==9.1.3
+python-slugify==9.2.0
     # via pytest-playwright
-pyyaml==6.0.3
+pyyaml==6.0.4
     # via
     #   mkdocs
     #   mkdocs-get-deps
@@ -275,7 +277,7 @@ tinycss2==1.5.1
     # via bleach
 typeguard==2.13.3
     # via slippers
-types-pyyaml==6.0.12.20261111
+types-pyyaml==6.0.12.20261122
     # via django-stubs
 types-requests==2.33.0.20261030
 typing-extensions==4.16.0
@@ -306,7 +308,7 @@ urllib3==2.8.0
     #   requests
     #   responses
     #   types-requests
-watchdog==7.1.0
+watchdog==7.1.1
     # via mkdocs
 webencodings==0.6.1
     # via
@@ -314,7 +316,7 @@ webencodings==0.6.1
     #   tinycss2
 whitenoise==6.12.0
     # via airlock
-wrapt==1.17.3
+wrapt==2.5.2
     # via
     #   django-debug-toolbar-template-profiler
     #   opentelemetry-instrumentation
