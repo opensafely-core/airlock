@@ -2,7 +2,7 @@
 # configuring the production build
 services:
   db:
-    image: "postgres:17"
+    image: "postgres:17@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9"
     environment:
       POSTGRES_USER: user
       POSTGRES_PASSWORD: pass
@@ -12,7 +12,7 @@ services:
 
   job-server:
     depends_on: [db]
-    image: ${JOB_SERVER_IMAGE:-ghcr.io/opensafely-core/job-server}
+    image: ${JOB_SERVER_IMAGE:-ghcr.io/opensafely-core/job-server@sha256:eee45ebf5436a814f6186417c163c67f367fd1808c374f14316196d440e501ea}
     env_file: .env.jobserver
     # run as root to avoid messy file permssions management
     user: 0:0
