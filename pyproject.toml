@@ -1,52 +1,49 @@
 [project]
-  name = "airlock"
-  version = "0.1.0"
-  description = "Airlock"
-  readme = "README.md"
-  requires-python = "==3.12.*"
-  
-  dependencies = [
-    "ansi2html<=1.9.5",
-    "Django<=6.1.3",
-    "django-vite<=3.2.0",
-    "slippers<=0.7.1",
-    "django-htmx<=1.29.0",
-    "django-markdownify<=0.9.7",
-    "whitenoise<=6.12.0",
-    "gunicorn<=27.0.1",
-    "gunicorn<=27.0.1",
-    "opensafely-pipeline@https://github.com/opensafely-core/pipeline/archive/refs/tags/v2026.10.12.113621.zip",
-    "requests<=2.34.2",
-    "pydantic<=2.14.3",
-    "ulid<=1.1",
-    "opentelemetry-exporter-otlp-proto-http<=1.45.2",
-    "opentelemetry-instrumentation-django<=0.66b2",
-    "opentelemetry-instrumentation-requests<=0.66b2",
-    "opentelemetry-sdk<=1.45.2",
-    # docs
-    "mkdocs<=1.6.1",
-    "mkdocs-material<=9.8.1",
-    "django-extensions<=4.1",
-    "dj-database-url>=3.1.2",
-    "psycopg2-binary>=2.9.12",
+name = "airlock"
+version = "0.1.0"
+description = "Airlock"
+readme = "README.md"
+requires-python = "==3.12.*"
+
+dependencies = [
+  "ansi2html<=1.9.5",
+  "Django<=6.1.3",
+  "django-vite<=3.2.0",
+  "slippers<=0.7.1",
+  "django-htmx<=1.29.0",
+  "django-markdownify<=0.9.7",
+  "whitenoise<=6.12.0",
+  "gunicorn<=27.0.1",
+  "gunicorn<=27.0.1",
+  "opensafely-pipeline@https://github.com/opensafely-core/pipeline/archive/refs/tags/v2026.10.12.113621.zip",
+  "requests<=2.34.2",
+  "pydantic<=2.14.4",
+  "ulid<=1.1",
+  "opentelemetry-exporter-otlp-proto-http<=1.45.2",
+  "opentelemetry-instrumentation-django<=0.66b2",
+  "opentelemetry-instrumentation-requests<=0.66b2",
+  "opentelemetry-sdk<=1.45.2",
+  # docs
+  "mkdocs<=1.6.1",
+  "mkdocs-material<=9.8.2",
+  "django-extensions<=4.1",
+  "dj-database-url>=3.1.2",
+  "psycopg2-binary>=2.9.12",
 ]
 
 [tool.ruff]
 # Exclude upstream assets files from jobserver
-exclude = [
-  "assets/templates/*",
-  "assets/base_views.py"
-]
+exclude = ["assets/templates/*", "assets/base_views.py"]
 
 [tool.ruff.lint]
 # See: https://docs.astral.sh/ruff/rules/
 extend-select = [
-  "A", # prevent shadowing builtins
+  "A",      # prevent shadowing builtins
   "COM818", # no trailing commas on bare tuples
-  "I",  # isort
-  "INP",  # no implicit namespace packages
-  "UP",  # pyupgrade
-  "W",  # pycodestyle warning
+  "I",      # isort
+  "INP",    # no implicit namespace packages
+  "UP",     # pyupgrade
+  "W",      # pycodestyle warning
 ]
 extend-ignore = [
   "A005", # ignore stdlib-module-shadowing 
@@ -59,15 +56,13 @@ isort.lines-after-imports = 2
 
 [tool.pytest.ini_options]
 DJANGO_SETTINGS_MODULE = "airlock.settings"
-testpaths = [
-   "tests"
-]
+testpaths = ["tests"]
 filterwarnings = [
-    "ignore::DeprecationWarning:opentelemetry.*:",
-    "ignore::DeprecationWarning:pytest_freezegun.*:",
-    # Slippers 0.7.0 deprecated underscore-to-hyphen conversion in attrs tags, but
-    # Django 6.0 rejects hyphens in template variable names, so we must use underscores.
-    "ignore:Underscores in attribute names are deprecated:DeprecationWarning",
+  "ignore::DeprecationWarning:opentelemetry.*:",
+  "ignore::DeprecationWarning:pytest_freezegun.*:",
+  # Slippers 0.7.0 deprecated underscore-to-hyphen conversion in attrs tags, but
+  # Django 6.0 rejects hyphens in template variable names, so we must use underscores.
+  "ignore:Underscores in attribute names are deprecated:DeprecationWarning",
 ]
 
 [tool.coverage.run]
@@ -88,20 +83,20 @@ omit = [
 fail_under = 100
 skip_covered = true
 exclude_also = [
-    # this indicates that the line should never be hit
-    "assert False",
-    # this condition is only true when a module is run as a script
-    'if __name__ == "__main__":',
-    # this indicates that a method should be defined in a subclass
-    "raise NotImplementedError",
+  # this indicates that the line should never be hit
+  "assert False",
+  # this condition is only true when a module is run as a script
+  'if __name__ == "__main__":',
+  # this indicates that a method should be defined in a subclass
+  "raise NotImplementedError",
 ]
 
 [tool.coverage.django_coverage_plugin]
 template_extensions = "html"
 exclude_blocks = [
-    # exclude block lines for end of slippers component (blocks that 
-    # start with \ e.g. {% \button %}
-    "^\\/\\w+",
+  # exclude block lines for end of slippers component (blocks that 
+  # start with \ e.g. {% \button %}
+  "^\\/\\w+",
 ]
 
 [tool.ruff.lint.per-file-ignores]
@@ -114,9 +109,7 @@ no_implicit_reexport = true
 warn_return_any = true
 check_untyped_defs = true
 mypy_path = "stubs"
-exclude = [
-   "airlock/lib/git.py",
-]
+exclude = ["airlock/lib/git.py"]
 
 # Don't follow the import chain into the modules containing code vendored from elsewhere
 [[tool.mypy.overrides]]
@@ -140,31 +133,31 @@ required-version = ">=0.9"
 
 [dependency-groups]
 dev = [
-    "django-debug-toolbar<=8.0.0",
-    "django-debug-toolbar-template-profiler<=2.1.0",
-    "djhtml<=3.0.11",
-    "httpx<=0.28.1",
-    "hypothesis<=6.170.15",
-    "ruff<=0.17.4",
-    "playwright<=1.65.2",
-    "pytest<=9.2.0",
-    "pytest-cov<=7.1.0",
-    "pytest-django<=4.14.0",
-    "pytest-freezer<=0.4.9",
-    "pytest-playwright<=0.10.0",
-    # This is a temporarily required dependency until a new release of
-    # `pytest-playwright` is cut which includes the below PR. Without this,
-    # pytest-playright triggers a PytestRemovedIn10Warning when running under pytest
-    # 9.2.0:
-    # https://github.com/microsoft/playwright-pytest/pull/345
-    "pytest-base-url>=2.1.0",
-    "responses<=0.26.3",
-    # Currently using our fork of django_coverage_plugin, pending
-    # upstream PR https://github.com/nedbat/django_coverage_plugin/pull/93
-    "django_coverage_plugin@https://github.com/opensafely-core/django_coverage_plugin/archive/75209df74c37178666868abbd9687a41aaba0e13.zip",
-    # Type-checking and type stubs
-    "mypy<=2.4.1",
-    "django-stubs[compatible-mypy]<=6.1.2",
-    "types-requests<=2.33.0.20261030",
-    "pytest-xdist<=3.8.0",
+  "django-debug-toolbar<=8.0.0",
+  "django-debug-toolbar-template-profiler<=2.1.0",
+  "djhtml<=3.0.11",
+  "httpx<=0.28.1",
+  "hypothesis<=6.170.17",
+  "ruff<=0.17.6",
+  "playwright<=1.65.2",
+  "pytest<=9.2.0",
+  "pytest-cov<=7.1.0",
+  "pytest-django<=4.14.0",
+  "pytest-freezer<=0.4.9",
+  "pytest-playwright<=0.10.0",
+  # This is a temporarily required dependency until a new release of
+  # `pytest-playwright` is cut which includes the below PR. Without this,
+  # pytest-playright triggers a PytestRemovedIn10Warning when running under pytest
+  # 9.2.0:
+  # https://github.com/microsoft/playwright-pytest/pull/345
+  "pytest-base-url>=2.1.0",
+  "responses<=0.26.3",
+  # Currently using our fork of django_coverage_plugin, pending
+  # upstream PR https://github.com/nedbat/django_coverage_plugin/pull/93
+  "django_coverage_plugin@https://github.com/opensafely-core/django_coverage_plugin/archive/75209df74c37178666868abbd9687a41aaba0e13.zip",
+  # Type-checking and type stubs
+  "mypy<=2.4.1",
+  "django-stubs[compatible-mypy]<=6.1.2",
+  "types-requests<=2.33.0.20261030",
+  "pytest-xdist<=3.8.0",
 ]
