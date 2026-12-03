@@ -31,7 +31,7 @@ jobs:
       id: update
       with:
         token: ${{ steps.generate-token.outputs.token }}
-        pr_title: uv lockfile maintentance
+        pr_title: uv lockfile maintenance
         pr_body: |
           :information_source: Before reviewing this PR, merge any Renovate prod/dev/security dependency PRs and rebase.
 
