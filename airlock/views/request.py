@@ -201,8 +201,22 @@ def _get_dir_button_context(user, release_request):
     return {"multiselect_withdraw": multiselect_withdraw_btn}
 
 
+def _get_filegroup_button_context(user, release_request, path_item):
+    group_relpath = path_item.relpath
+    group = group_relpath.parts[0]
+
+    withdraw_group_files_button = ButtonContext.with_request_defaults(
+        release_request.id, "group_withdraw_files", group=group
+    )
+    if permissions.user_can_edit_request(user, release_request):
+        withdraw_group_files_button.show = True
+        withdraw_group_files_button.disabled = False
+    return {"withdraw_group_files": withdraw_group_files_button}
+
+
 def _get_file_button_context(user, release_request, workspace, path_item):
     group_relpath = path_item.relpath
+
     relpath = UrlPath(*group_relpath.parts[1:])
 
     # author buttons
@@ -310,11 +324,12 @@ def get_button_context(path_item, user, release_request, workspace):
     match path_item.type:
         case PathType.REQUEST:
             return _get_request_button_context(user, release_request)
-
         case PathType.FILE:
             return _get_file_button_context(user, release_request, workspace, path_item)
         case PathType.DIR:
             return _get_dir_button_context(user, release_request)
+        case PathType.FILEGROUP:
+            return _get_filegroup_button_context(user, release_request, path_item)
         case _:
             return {}
 
@@ -583,6 +598,7 @@ def group_presenter(release_request, relpath, request):
         # group voting buttons
         "request_changes_button": request_changes_button,
         "reset_votes_button": reset_votes_button,
+        "file_count": len(filegroup.output_files) + len(filegroup.supporting_files),
     }
 
 
@@ -1159,6 +1175,27 @@ def group_comment_delete(request, request_id, group):
         for field, error_list in form.errors.items():
             for error in error_list:
                 messages.error(request, f"{field}: {error}")
+
+    return redirect(release_request.get_url(group))
+
+
+@instrument(func_attributes={"release_request": "request_id", "group": "group"})
+@require_http_methods(["POST"])
+def group_withdraw_files(request, request_id, group):
+    release_request = get_release_request_or_raise(request.user, request_id)
+
+    try:
+        bll.group_withdraw_files(
+            release_request,
+            group=group,
+            user=request.user,
+        )
+    except exceptions.RequestPermissionDenied as exc:
+        raise PermissionDenied(str(exc))
+    else:
+        messages.success(
+            request, f"All files in group {group} have been withdrawn from the request"
+        )
 
     return redirect(release_request.get_url(group))
 
