@@ -71,3 +71,8 @@ LLM generated tests are provided in `scripts/operational-data/`. They can be run
 ```bash
 python3.12 -m unittest discover -s scripts/operational-data -v
 ```
+
+## Future thoughts
+
+1. Instead of a blanket minimum session time, perhaps prepend all requests with a 3 or 5 minutes "login" time
+2. Change the data so that we can see how many single event sessions there were
