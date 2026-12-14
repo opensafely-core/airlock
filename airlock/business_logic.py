@@ -1316,6 +1316,24 @@ class BusinessLogicLayer:
             release_request.id, group, comment_id, user, audit
         )
 
+    def group_withdraw_files(
+        self, release_request: ReleaseRequest, group: str, user: User
+    ):
+        filegroup = release_request.filegroups.get(group)
+        if not filegroup:
+            raise exceptions.FileNotFound(f"Filegroup {group} not found")
+
+        permissions.check_user_can_edit_request(user, release_request)
+
+        for request_file in filegroup.files.values():
+            if request_file.filetype == RequestFileType.WITHDRAWN:
+                continue
+            self.withdraw_file_from_request(
+                release_request,
+                UrlPath(group) / request_file.relpath,
+                user,
+            )
+
     def group_comment_visibility_public(
         self, release_request: ReleaseRequest, group: str, comment_id: str, user: User
     ):
