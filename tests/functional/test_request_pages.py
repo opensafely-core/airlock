@@ -1499,3 +1499,30 @@ def test_tree_scroll_preserved_after_file_review_action(
     expect(target_file).to_be_in_viewport()
     # Restore path cleared its sessionStorage entry
     assert page.evaluate("sessionStorage.getItem('treeScrollTop')") is None
+
+
+def test_group_withdraw_all_files(live_server, context, page):
+    user_data = {
+        "username": "researcher",
+        "workspaces": _workspace_dict(),
+        "output_checker": False,
+    }
+    author = factories.create_airlock_user(**user_data)
+    # Create request with one file (group context/controls is added)
+    release_request = factories.create_request_at_status(
+        "workspace",
+        author=author,
+        status=RequestStatus.PENDING,
+        files=[
+            factories.request_file(
+                path="file.txt", group="group", changes_requested=True
+            )
+        ],
+    )
+    login_as_user(live_server, context, user_data)
+    page.goto(live_server.url + release_request.get_url("group"))
+    page.locator('[data-modal="group-withdraw-files"]').click()
+    page.locator("#withdraw-group-files-button").click()
+    # Verifying the group is now empty
+    group_link = page.get_by_role("link", name="Group: group (0 requested files)")
+    expect(group_link).to_be_visible()
