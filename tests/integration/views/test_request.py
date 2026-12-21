@@ -2351,6 +2351,47 @@ def test_group_withdraw_all_files(airlock_client, status, filecount_after_withdr
         assert {file.filetype for file in files.values()} == {RequestFileType.WITHDRAWN}
 
 
+def test_group_withdraw_all_files_on_withdrawn_files(airlock_client):
+    user = factories.create_airlock_user(workspaces=["workspace"])
+    (workspace,) = user.workspaces
+    release_request = factories.create_request_at_status(
+        workspace,
+        author=user,
+        status=RequestStatus.RETURNED,
+        files=[
+            factories.request_file(
+                group="group",
+                path="file1.txt",
+                changes_requested=True,
+            ),
+            factories.request_file(
+                group="group",
+                path="file2.txt",
+                changes_requested=True,
+            ),
+        ],
+    )
+
+    bll.withdraw_file_from_request(release_request, UrlPath("group/file1.txt"), user)
+    release_request = factories.refresh_release_request(release_request)
+
+    airlock_client.login_with_user(user)
+
+    response = airlock_client.post(
+        f"/requests/group_withdraw_files/{release_request.id}/group"
+    )
+
+    assert response.status_code == 302
+    assert (
+        "All files in group group have been withdrawn from the request"
+        in get_messages_text(response)
+    )
+    persisted_request = factories.refresh_release_request(release_request)
+    assert "group" in persisted_request.filegroups
+    files = persisted_request.filegroups["group"].files
+    assert {file.filetype for file in files.values()} == {RequestFileType.WITHDRAWN}
+
+
 def test_group_withdraw_files_not_author(airlock_client):
     release_request = factories.create_release_request("test1")
     factories.add_request_file(release_request, "group", "file.txt")
