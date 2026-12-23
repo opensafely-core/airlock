@@ -202,13 +202,14 @@ def _get_dir_button_context(user, release_request):
 
 
 def _get_filegroup_button_context(user, release_request, path_item):
-    group_relpath = path_item.relpath
-    group = group_relpath.parts[0]
-
+    group_name = path_item.relpath.parts[0]
+    filegroup = release_request.filegroups.get(group_name)
     withdraw_group_files_button = ButtonContext.with_request_defaults(
-        release_request.id, "group_withdraw_files", group=group
+        release_request.id, "group_withdraw_files", group=group_name
     )
-    if permissions.user_can_edit_request(user, release_request):
+    if permissions.user_can_edit_request(user, release_request) and (
+        len(filegroup.output_files) + len(filegroup.supporting_files) > 0
+    ):
         withdraw_group_files_button.show = True
         withdraw_group_files_button.disabled = False
     return {"withdraw_group_files": withdraw_group_files_button}

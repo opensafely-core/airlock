@@ -60,7 +60,7 @@
       <span class="sr-only">Close</span>
     </button>
   {% endif %}
-  {% if path_item.type.name.lower == "filegroup" and content_buttons.withdraw_group_files.show and group.file_count > 0 %}
+  {% if content_buttons.withdraw_group_files.show %}
     {% #modal id="group-withdraw-files" button_text="Withdraw all files" button_variant="warning" button_tooltip="Withdraw all files from this group" %}
       {% include "file_browser/request/withdraw_group_files.html" %}
     {% /modal %}
