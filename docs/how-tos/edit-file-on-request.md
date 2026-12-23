@@ -42,6 +42,21 @@ If the request is in Returned status, the file will still be visible on the requ
 
 In either case, the file can be [re-added](create-and-submit-a-release-request.md#adding-files) from the workspace view,.
 
+## Withdraw all files in a group
+
+To withdraw all files in a group, navigate to view the group and use "Withdraw all files".
+
+![Withdraw all files from a group](../screenshots/withdraw_all_files_from_group.png)
+
+If the request is in Pending status, the files are removed from the request entirely.
+
+If the request is in Returned status, the files will still be visible on the request, but marked as withdrawn. 
+
+
+
+In either case, the files can be [re-added](create-and-submit-a-release-request.md#adding-files) from the workspace view,.
+
+
 
 ## Move a file to a different group or change file type
 
