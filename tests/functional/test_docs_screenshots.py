@@ -261,6 +261,9 @@ def test_screenshot_from_creation_to_release(
         user=author,
     )
 
+    page.goto(live_server.url + release_request.get_url("my-group"))
+    take_screenshot(page, "withdraw_all_files_from_group.png")
+
     # Submit request
     page.goto(live_server.url + release_request.get_url())
     page.locator("button[data-modal=submitRequest]").click()
