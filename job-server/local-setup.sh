@@ -35,7 +35,11 @@ elif test "$SOCIAL_AUTH_GITHUB_KEY" = "test" -o -z "$SOCIAL_AUTH_GITHUB_KEY"; th
         echo "We need it to automatically setup job-server's SOCIAL_AUTH_GITHUB_KEY as one time thing"
         exit 1
     fi
-    if bw status | grep -q unauthenticated; then
+    if ! status=$(bw status); then
+        echo "bw status failed"
+        exit 1
+    fi
+    if grep -q unauthenticated <<<"$status"; then
         echo "You are not logged in to bitwarden (org id is bennettinstitute):"
         echo
         echo "   bw login --sso"

@@ -12,7 +12,7 @@ services:
 
   job-server:
     depends_on: [db]
-    image: ${JOB_SERVER_IMAGE:-ghcr.io/opensafely-core/job-server@sha256:eee45ebf5436a814f6186417c163c67f367fd1808c374f14316196d440e501ea}
+    image: ${JOB_SERVER_IMAGE:-ghcr.io/opensafely-core/job-server@sha256:1ddd8d73af45b7c12044e714ac3e08f3b66348a225ba6a7731af1a8401bb801c}
     env_file: .env.jobserver
     # run as root to avoid messy file permssions management
     user: 0:0
