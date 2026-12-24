@@ -6,7 +6,7 @@ ansi2html==1.9.5
     # via airlock
 anyio==4.16.0
     # via httpx
-asgiref==3.13.0
+asgiref==3.14.0
     # via
     #   django
     #   django-htmx
@@ -14,7 +14,7 @@ ast-serialize==0.13.1
     # via mypy
 babel==2.19.0
     # via mkdocs-material
-backrefs==8.3.1
+backrefs==8.3.2
     # via mkdocs-material
 bleach==6.4.0
     # via django-markdownify
@@ -87,7 +87,7 @@ httpcore==1.0.9
     # via httpx
 httpx==0.29.0
 hypothesis==6.177.1
-idna==3.21
+idna==3.22
     # via
     #   anyio
     #   httpx
@@ -130,7 +130,7 @@ mypy-extensions==1.2.0
     # via
     #   librt
     #   mypy
-opensafely-pipeline @ https://github.com/opensafely-core/pipeline/archive/refs/tags/v2026.10.12.113621.zip
+opensafely-pipeline @ https://github.com/opensafely-core/pipeline/archive/refs/tags/v2026.12.22.141135.zip
     # via airlock
 opentelemetry-api==1.46.1
     # via
@@ -193,7 +193,7 @@ pathspec==1.1.1
     # via
     #   mkdocs
     #   mypy
-platformdirs==4.14.10
+platformdirs==4.15.1
     # via mkdocs-get-deps
 playwright==1.66.0
     # via pytest-playwright
@@ -202,7 +202,7 @@ pluggy==1.7.0
     #   pytest
     #   pytest-cov
     #   pytest-xdist
-protobuf==7.36.2
+protobuf==7.37.0
     # via
     #   googleapis-common-protos
     #   opentelemetry-proto
@@ -216,7 +216,7 @@ pygments==2.21.0
     # via
     #   mkdocs-material
     #   pytest
-pymdown-extensions==13.1.2
+pymdown-extensions==14.0
     # via mkdocs-material
 pytest==9.2.0
     # via
@@ -238,7 +238,7 @@ python-dateutil==4.0.0
     #   ghp-import
 python-slugify==9.2.1
     # via pytest-playwright
-pyyaml==6.0.4
+pyyaml==6.0.5
     # via
     #   mkdocs
     #   mkdocs-get-deps
@@ -276,7 +276,7 @@ tinycss2==1.5.1
     # via bleach
 typeguard==2.13.3
     # via slippers
-types-pyyaml==6.0.12.20261206
+types-pyyaml==6.0.12.20261217
     # via django-stubs
 types-requests==2.33.0.20261030
 typing-extensions==4.16.0
@@ -301,7 +301,7 @@ tzdata==2026.6
     #   python-dateutil
 ulid==1.1
     # via airlock
-urllib3==2.8.0
+urllib3==2.8.1
     # via
     #   requests
     #   responses
