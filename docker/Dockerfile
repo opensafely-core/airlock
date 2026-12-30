@@ -26,7 +26,7 @@
 # Create base image with python installed.
 # All Dockerfiles should start from the base-docker image
 #
-FROM ghcr.io/opensafely-core/base-docker:24.04@sha256:ea132a7898d0278e7eba2c9f332af92dabddc8b64501ae82738f5bdb1787b580 AS base-python
+FROM ghcr.io/opensafely-core/base-docker:24.04@sha256:c80f8dbe0f89132820f4dd4ddbfcddf0be33221854bd8f8a8488838d3bf682e1 AS base-python
 
 # we are going to use an apt cache on the host, so disable the default debian
 # docker clean up that deletes that cache on every apt install
@@ -66,7 +66,7 @@ FROM ghcr.io/astral-sh/uv:0.13@sha256:8378047194bd6f361220fb1a9af9cebb3f348ae967
 #
 # Create node image.
 #
-FROM node:26@sha256:6d0ae40489ede3f88e546051a5cfb39e4f84390909f8966590da1956b37ad65c AS node-builder
+FROM node:26@sha256:92161bd46fb90ae229ff170d73c37f231bb152f52d2264b72b8ac5d00c760f21 AS node-builder
 
 WORKDIR /usr/src/app
 
