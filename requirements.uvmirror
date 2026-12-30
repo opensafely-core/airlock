@@ -14,7 +14,7 @@ ast-serialize==0.13.1
     # via mypy
 babel==2.19.0
     # via mkdocs-material
-backrefs==8.3.2
+backrefs==8.3.3
     # via mkdocs-material
 bleach==6.4.0
     # via django-markdownify
@@ -38,7 +38,7 @@ coverage==7.18.0
     #   pytest-cov
 distro==1.9.0
     # via ruyaml
-dj-database-url==3.1.2
+dj-database-url==3.2.0
     # via airlock
 django==6.1.4
     # via
@@ -193,7 +193,7 @@ pathspec==1.1.1
     # via
     #   mkdocs
     #   mypy
-platformdirs==4.15.1
+platformdirs==4.16.0
     # via mkdocs-get-deps
 playwright==1.66.1
     # via pytest-playwright
@@ -202,7 +202,7 @@ pluggy==1.7.0
     #   pytest
     #   pytest-cov
     #   pytest-xdist
-protobuf==7.37.0
+protobuf==7.37.1
     # via
     #   googleapis-common-protos
     #   opentelemetry-proto
@@ -212,11 +212,11 @@ pydantic==2.14.4
     # via airlock
 pydantic-core==2.50.5
     # via pydantic
-pygments==2.21.0
+pygments==2.21.1
     # via
     #   mkdocs-material
     #   pytest
-pymdown-extensions==14.0
+pymdown-extensions==14.0.1
     # via mkdocs-material
 pytest==9.2.0
     # via
@@ -276,7 +276,7 @@ tinycss2==1.5.1
     # via bleach
 typeguard==2.13.3
     # via slippers
-types-pyyaml==6.0.12.20261217
+types-pyyaml==6.0.12.20261220
     # via django-stubs
 types-requests==2.33.0.20261030
 typing-extensions==4.16.0
